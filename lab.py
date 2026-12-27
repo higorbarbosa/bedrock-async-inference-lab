@@ -69,7 +69,7 @@ elif cmd=='inspect':
     print('Targets')
     for x in cf.list_stack_resources(StackName=sid)['StackResourceSummaries']:
         if x['LogicalResourceId']=='Fanout':
-            for target in session.client('events').list_targets_by_rule(EventBusName=name,Rule=x['PhysicalResourceId'].split('/')[-1])['Targets']:
+            for target in session.client('events').list_targets_by_rule(EventBusName=name,Rule=x['PhysicalResourceId'].split('/')[-1].split('|')[-1])['Targets']:
                 print(' ',target['Id'],target['Arn'].split(':')[2])
 elif cmd=='proof':
     sq=session.client('sqs')
