@@ -87,11 +87,26 @@ sequenceDiagram
 
 ### 1. Deploy the lab
 
+#### Explore the project
+
+📂 **bedrock-async-inference-lab/**<br>
+├─ 📄 [`lab.py`](lab.py) — starts and inspects the lab<br>
+├─ 📄 [`code/stack.py`](code/stack.py) — defines the infrastructure<br>
+└─ 📄 [`code/handler.py`](code/handler.py) — handles claims
+
+☁️ **What gets created** · `lab.py create` — API Gateway and Lambda accept claims. S3 holds payloads, SQS queues references and DynamoDB tracks progress. EventBridge routes events.
+
 Sign in to the AWS console, select **us-east-1**, open **CloudShell** in the top bar and wait for the prompt. Run each line in order.
 
 ```bash
 git clone https://github.com/higorbarbosa/bedrock-async-inference-lab.git
 cd bedrock-async-inference-lab
+ls -1
+```
+
+Check that the listing includes `lab.py`. If it’s missing, check your directory with `pwd` before continuing.
+
+```bash
 python3 lab.py create
 ```
 

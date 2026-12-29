@@ -87,11 +87,26 @@ sequenceDiagram
 
 ### 1. Crie o ambiente
 
+#### Conhecendo a estrutura do projeto
+
+📂 **bedrock-async-inference-lab/**<br>
+├─ 📄 [`lab.py`](lab.py) — cria e inspeciona o ambiente<br>
+├─ 📄 [`code/stack.py`](code/stack.py) — define a infraestrutura<br>
+└─ 📄 [`code/handler.py`](code/handler.py) — processa solicitações
+
+☁️ **O que será criado** · `lab.py create` — API Gateway e Lambda recebem solicitações. O S3 guarda os dados, o SQS enfileira referências e o DynamoDB acompanha o andamento. O EventBridge encaminha eventos.
+
 Entre no console da AWS, selecione **us-east-1**, abra o **CloudShell** na barra superior e aguarde o terminal. Execute as linhas na ordem abaixo.
 
 ```bash
 git clone https://github.com/higorbarbosa/bedrock-async-inference-lab.git
 cd bedrock-async-inference-lab
+ls -1
+```
+
+Confira se a listagem inclui `lab.py`. Se faltar, confira a pasta com `pwd` antes de continuar.
+
+```bash
 python3 lab.py create
 ```
 
