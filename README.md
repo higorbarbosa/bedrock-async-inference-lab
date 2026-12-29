@@ -4,15 +4,15 @@
 
 When you submit a document online, a receipt tells you it arrived. You can close the tab and come back for the result. That small convenience changes how you design an API that calls a generative AI model. What can the API promise before the model finishes?
 
-We'll send the same report through two paths and measure how long the browser waits. Then we'll follow the work after the connection closes, submit 30 reports together and see where a report goes when processing fails twice.
-
 **Intermediate · 30–45 min · us-east-1 · Standalone lab**
 
-## The use case
+## Meet Claimline
 
-A hailstorm leaves an insurance team with a backlog of vehicle damage reports. An adjuster opens **Claimline**, a small web app, to summarize what happened and identify missing details. The first report mentions a broken windshield and two photos. Does it include the repair estimate or the time of the incident?
+Claimline is a web app that helps insurance adjusters review vehicle damage reports. After a hailstorm, reports pile up. An adjuster needs to see what happened and which details are still missing.
 
-Amazon Nova Micro reads an excerpt of the text. A person reviews the summary. The lab never analyzes the photos, determines coverage or authorizes payment.
+The first report mentions a broken windshield and two photos. Is there a repair estimate? Does it say when the damage occurred? Nova Micro reads a text excerpt. The exercise excludes photo analysis, coverage decisions and payments.
+
+You’ll submit the report twice. The first time, the page waits for a summary. The second time, you get a receipt and can come back later. We’ll measure how long each option keeps the adjuster waiting.
 
 ## Architecture and message flow
 
@@ -94,7 +94,9 @@ sequenceDiagram
 ├─ 📄 [`code/stack.py`](code/stack.py) — defines the infrastructure<br>
 └─ 📄 [`code/handler.py`](code/handler.py) — handles claims
 
-☁️ **What gets created** · `lab.py create` — API Gateway and Lambda accept claims. S3 holds payloads, SQS queues references and DynamoDB tracks progress. EventBridge routes events.
+☁️ **What will we create on AWS?**
+
+Deployment starts with `lab.py create`. API Gateway and Lambda accept claims. S3 holds payloads, SQS queues references and DynamoDB tracks progress. EventBridge routes events.
 
 Sign in to the AWS console, select **us-east-1**, open **CloudShell** in the top bar and wait for the prompt. Run each line in order.
 

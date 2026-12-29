@@ -4,15 +4,15 @@
 
 Quando você envia um documento pela internet, o protocolo confirma que ele chegou. Dá para fechar a aba e voltar mais tarde para consultar o resultado. Essa conveniência muda o desenho de uma API que usa IA generativa. O que ela pode garantir enquanto o modelo ainda está trabalhando?
 
-Vamos enviar o mesmo relato por dois caminhos e medir quanto tempo o navegador espera. Depois, vamos acompanhar o processamento após o fim da requisição, enviar 30 relatos de uma vez e descobrir onde vai parar uma mensagem que falha duas vezes.
-
 **Intermediário · 30 a 45 min · us-east-1 · Laboratório independente**
 
-## O caso de uso
+## Conhecendo o Claimline
 
-Depois de uma chuva de granizo, uma seguradora recebe vários relatos de danos a veículos. A equipe usa o **Claimline**, uma aplicação web que resume cada relato e aponta o que falta. O primeiro menciona um para-brisa quebrado e duas fotos. Será que informa o horário do incidente e o orçamento do reparo?
+O Claimline é uma aplicação web que ajuda uma equipe de seguros a revisar relatos de danos em veículos. Depois de uma chuva de granizo, chegam dezenas de relatos. O analista precisa identificar rapidamente o que aconteceu e quais informações ainda faltam.
 
-O Amazon Nova Micro lê um trecho do texto. Uma pessoa revisa o resumo. As fotos são apenas mencionadas no relato. A aplicação não decide sobre cobertura nem autoriza pagamentos.
+O primeiro relato menciona um para-brisa quebrado e duas fotos. Há um orçamento do conserto? Sabemos a hora do incidente? O Nova Micro lê apenas um trecho do texto. A análise das fotos e as decisões sobre cobertura e pagamento ficam fora do exercício.
+
+Você vai enviar o mesmo relato de duas formas. Na primeira, a página espera pelo resumo. Na segunda, você recebe um protocolo e pode voltar depois. Vamos medir quanto tempo o analista espera em cada caso.
 
 ## Arquitetura e fluxo de mensagens
 
@@ -94,7 +94,9 @@ sequenceDiagram
 ├─ 📄 [`code/stack.py`](code/stack.py) — define a infraestrutura<br>
 └─ 📄 [`code/handler.py`](code/handler.py) — processa solicitações
 
-☁️ **O que será criado** · `lab.py create` — API Gateway e Lambda recebem solicitações. O S3 guarda os dados, o SQS enfileira referências e o DynamoDB acompanha o andamento. O EventBridge encaminha eventos.
+☁️ **O que vamos criar na AWS?**
+
+A implantação começa com `lab.py create`. API Gateway e Lambda recebem solicitações. O S3 guarda os dados, o SQS enfileira referências e o DynamoDB acompanha o andamento. O EventBridge encaminha eventos.
 
 Entre no console da AWS, selecione **us-east-1**, abra o **CloudShell** na barra superior e aguarde o terminal. Execute as linhas na ordem abaixo.
 
